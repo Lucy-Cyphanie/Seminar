@@ -1,0 +1,56 @@
+﻿@model List<SeminarMVC.Models.Seminar>
+
+@{
+    ViewBag.Title = "Seminars";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger text-center fw-bold">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 display-6">📚 Upcoming Seminars</h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="table-responsive shadow rounded bg-white">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th scope="col">Code</th>
+                        <th scope="col">Seminar Title</th>
+                        <th scope="col">Duration (Days)</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var seminar in Model)
+                    {
+
+                        <tr class="text-center">
+                            <td>@seminar.No</td>
+                            <td class="text-start">@seminar.Name</td>
+                            <td>@seminar.Seminar_Duration</td>
+                            <td class="fw-semibold text-success">@seminar.Seminar_Price.ToString("C")</td>
+                            <td>
+                                <a href="@Url.Action("Create", "Registration", new { seminarNo = seminar.No })" class="btn btn-sm btn-primary">Register</a>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No seminars available at the moment.
+        </div>
+    }
+</div>
